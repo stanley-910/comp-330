@@ -1,8 +1,8 @@
 // Example: How to use the template for any new assignment
-// Import all template functions
+// import all template functions
 #import "assignment-template.typ": *
 
-// Apply document setup (page formatting, fonts, etc.)
+// apply document setup (page formatting, fonts, etc.)
 #show: setup-document
 
 // Add assignment header
@@ -34,9 +34,9 @@
   ],
   solution: [
     Starting with the given functional dependencies...
-    
+
     Therefore, the relation is in 3NF but not BCNF.
-    
+
     #qed
   ]
 )
@@ -55,17 +55,17 @@
     )[
       The relational algebra tree is...
     ]
-    
+
     #subpart(
       label: "(b) (7 points)",
       description: [Optimize the query and explain your transformations.],
     )[
       Applying optimization rules:
-      
+
       1. Push down selections...
       2. Push down projections...
     ]
-    
+
     #qed
   ]
 )
@@ -79,13 +79,13 @@
   ],
   solution: [
     #align(center)[
-      #image("ER Model - OnStream A1.png", width: 90%)
+      // #image("ER Model - OnStream A1.png", width: 90%)
     ]
-    
+
     Additional constraints:
     - Each student must be enrolled in at least one course
     - Professors can teach multiple courses
-    
+
     #qed
   ]
 )
