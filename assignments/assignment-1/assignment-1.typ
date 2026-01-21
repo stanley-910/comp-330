@@ -106,8 +106,18 @@
       label: "c. [10 points]",
       description: [Show by giving an example that if $M$ is an NFA that recognizes language $C$, swapping the accept and non-accept states in $M$ doesn't necessarily yield a new NFA that recognizes the complement of $C$. Is the class of languages recognized by NFAs closed under complement? Explain your answer.],
       [
-        // Your solution here
-        sol
+        Imagine an NFA $M$ that recognizes the language $C={w : |w|>=1}$. The natural *complement*, of course, would be $overline(C) = {epsilon}$, the empty string (string of length zero).
+
+        #image("2c.jpg", width: 60%)
+
+        As you can see, $M$ must take at least one bit before stepping from $s_0->s_1$, but can continually choose $s_1$ from there on out. The non-deterministic properties can be witnessed by both states having options over each transition character.
+
+        Now, we swap the accept and non-accept states to construct $M'$. As is clear to see, this NFA would by all means accept ${epsilon}$. However, it can also accept every other string over ${0,1}$. This means that $L(M')={epsilon} union {w : |w| >=1}$.  Since that isn't equal to $overline(C)$, we have shown that swapping the accept and non-accept states of NFAs does not necessarily yield an NFA that recognizes the complement of a regular language.
+
+        However, the class of languages recognized by NFAs are still closed under complement, because we can simply turn any NFA into a DFA that recognizes language $C$, then swap the accept and non-accept states of our new DFA to construct a DFA that *_does_* recognize $overline(C)$.
+        #qed
+
+
       ]
     )
   ]
