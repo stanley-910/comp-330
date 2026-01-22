@@ -202,6 +202,7 @@
         _Proof._ Let $S$ be a set of $k$-pairwise distinguishable strings over $L$. $M$ is a DFA with $<= k-1$ states.
 
        Since $M$ has at most $k-1$ states, the pigeonhole principle implies that there exists $x,y in S$ s.t. $M$ must end up in the same state after reading $x$ and $y$. This means there also exists a suffix string $z$ s.t. exactly one of $x z$ or $y z$ in $L$. Since $M$ ended in the same state after reading either $x$ or $y$, this means it will end in the same state after reading either $x z$ and $y z$. Again, this means $M$ has a state that must both accept and reject, which exhibits incorrect DFA behaviour. Therefore $M$ doesn't recognize $L$ with $k-1$ states and must have $>=k$ states.
+       
 
        #qed
 
