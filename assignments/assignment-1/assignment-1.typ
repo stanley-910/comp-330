@@ -16,31 +16,31 @@
   problem: [Give *state diagrams* of DFAs that recognize the following languages over the alphabet ${0,1}$: ],
   solution: [
     #subpart(
-      label: "a.",
+      label: "(a)",
       description: [${w|w "ends in" 10}$],
     )[
       #image("1a.png", width: 50%)
     ]
     #subpart(
-      label: "b.",
+      label: "(b)",
       description: [${w|"the second to last symbol of" w "is" 0}$ (i.e. 010101 is accepted and 11010 is not accepted)],
     )[
       #image("1b.png", width: 50%)
     ]
     #subpart(
-      label: "c.",
+      label: "(c)",
       description: [${w|w "contains at most one" 1 "and at least two" 0"s"}$],
     )[
       #image("1c.jpeg", width: 60%)
     ]
     #subpart(
-      label: "d.",
+      label: "(d)",
       description: [$emptyset$ (the empty set)],
     )[
       #image("1d.png", width: 40%)
     ]
     #subpart(
-      label: "e.",
+      label: "(e)",
       description: [${w|w eq.not epsilon}$ (recall that $epsilon$ is the empty string)],
     )[
       #image("1e.png", width: 40%)
@@ -80,7 +80,7 @@
     )
 
     #subpart(
-      label: "b. [10 points]",
+      label: "(b) [10 points]",
       description: [Each of the languages below is the complement of a more straightforward language over the alphabet ${a,b}$. For each of them, begin by constructing the DFA of the complement language, then use it to give the state diagram of a DFA for the given language.],
       [
         #nested-subpart(
@@ -103,7 +103,7 @@
     )
 
     #subpart(
-      label: "c. [10 points]",
+      label: "(c) [10 points]",
       description: [Show by giving an example that if $M$ is an NFA that recognizes language $C$, swapping the accept and non-accept states in $M$ doesn't necessarily yield a new NFA that recognizes the complement of $C$. Is the class of languages recognized by NFAs closed under complement? Explain your answer.],
       [
         Imagine an NFA $M$ that recognizes the language $C={w : |w|>=1}$. The natural *complement*, of course, would be $overline(C) = {epsilon}$, the empty string (string of length zero).
@@ -117,7 +117,6 @@
         However, the class of languages recognized by NFAs are still closed under complement, because we can simply turn any NFA into a DFA that recognizes language $C$, then swap the accept and non-accept states of our new DFA to construct a DFA that *_does_* recognize $overline(C)$.
         #qed
 
-
       ]
     )
   ]
@@ -128,19 +127,88 @@
   solution: [
     // Your solution here
     #subpart(
-      label: "a. [4 points]",
+      label: "(a) [4 points]",
       description: [Give a DFA accepting the following language over the alphabet ${0, 1}$ [4 points]:
         ${w|w "contains" 001 "or" 011}$ ],
       [
         #image("3a.jpg", width: 80%)
       ]
     )
-    // Your solution here
     #subpart(
-      label: "b. [16 points]",
+      label: "(b) [16 points]",
       description: [ Show that _any_ DFA for recognizing this language must have at least 5 states. ],
       [
-        sol
+        To prove that _any_ DFA recognizing $L$ must have 5 states, we must first define the notion of distinguishability:
+
+        \
+        *Distinguishability*:  Strings $x$ and $y$ are _distinguishable_ by a language $L$ if there exists a suffix $z$ (possibly $epsilon$) such that exactly one of $x z$ and $y z in L$.
+
+        _Example_: for $A$, strings $x=00, y=0$ are *distinguishable* via $z=1$, since $x z = 001 in L$, but $y z = 01 in.not L$.
+
+        \
+        Secondly, we define the property *Pairwise Distinguishable* on any set of strings $S$, such that every pair of distinct strings $x,y in S$ are distinguishable by $L$ with some suffix $z$.
+
+        \
+        To prove our claim, we will show that if we can find a set of five strings that is pairwise distinguishable by $L$, any DFA with $<5$ states cannot possibly recognize $L$.
+
+        \
+        First, we will derive $S$, a set of five strings, all pairwise distinguishable by $L$, and demonstrate intuitively why our DFA cannot possibly have less than five states, then we will formalize the notion generally with a proof demonstrating why any pairwise distinguishable set of strings $S$ by $L$ requires at least $|S|$ states in _any_ DFA that recognizes it.
+
+        \
+        *Step 1:* Define $S$
+
+        \
+        $S = {epsilon, 0, 00, 01, 001} $
+
+        \
+        \
+        _Pairwise Distinguishable Test:_
+
+
+        #align(center,
+          table(
+            columns: 4,
+            align: center + horizon,
+            inset: 6pt,
+            $x$, $y$, $z$, $in L$,
+            $epsilon$, $0$, $01$, $y z$,
+            $epsilon$, $00$, $1$, $y z$,
+            $epsilon$, $01$, $1$, $y z$,
+            $epsilon$, $001$, $epsilon$, $y z$,
+            $0$, $00$, $1$, $y z$,
+            $0$, $01$, $1$, $y z$,
+            $0$, $001$, $epsilon$, $y z$,
+            $00$, $01$, $01$, $x z$,
+            $00$, $001$, $epsilon$, $y z$,
+            $10$, $001$, $epsilon$, $y z$,
+          )
+        )
+
+        We have demonstrated that each $x,y in S$ is pairwise distinguishable by $L$. Now to show why this means that our DFA must have 5 states.
+
+        Let us argue that our DFA, $M$ must end up in a different state after reading each $s in S$, hence requuring at least $|S|$ states.
+
+        Suppose, by contradiction that $M$ landed in the same state after reading $x=01$ and $y=00$ from $S$. That means, that no matter how we extend from $00$ and $01$, $M$ will always treat the extension the same (due to the D, in DFA). This means that as long as we extend $00$ and $01$ with the same string $z$, $M$ will land in the same state. If we look to our Pairwise Table above, we can see that the suffix assigned to $00$ and $01$ is $z=01$. Applying that suffix, we end up with $x z = 0001 in L$, and $y z = 0101 in.not L$.
+
+        But since $M$ was in the same state after reading $x$ and $y$, it is in the _*same state*_ after reading $x z$ and $y z$. The state that $M$ lands on must then simultaneously _accept_ $x z$ and _reject_ $y z$. This means that that $M$ requires different states to land on, after reading $x$ and $y$. Due to the pairwise distinguishability of $S$, this applies for any combination of strings in $S$, meaning $M$ _must_ have at minimum $|S|=5$ states to recognize $L$.
+
+        \
+        *Step 2:* General Proof
+
+        After demonstrating how this idea works on our DFA, let us apply it more generally by proving:
+
+        If $S$ is a set of strings that is Pairwise Distinguishable by $L ==>$  any DFA, $M$, recognizing $L$ requires at least $|S|$ states.
+
+        _Proof._ Let $S$ be a set of $k$-pairwise distinguishable strings over $L$. $M$ is a DFA with $<= k-1$ states.
+
+       Since $M$ has at most $k-1$ states, the pigeonhole principle implies that there exists $x,y in S$ s.t. $M$ must end up in the same state after reading $x$ and $y$. This means there also exists a suffix string $z$ s.t. exactly one of $x z$ or $y z$ in $L$. Since $M$ ended in the same state after reading either $x$ or $y$, this means it will end in the same state after reading either $x z$ and $y z$. Again, this means $M$ has a state that must both accept and reject, which exhibits incorrect DFA behaviour. Therefore $M$ doesn't recognize $L$ with $k-1$ states and must have $>=k$ states.
+
+       #qed
+
+
+
+
+
       ]
     )
 
@@ -153,7 +221,11 @@
 
   ],
   solution: [
-    #image("4.jpg", width: 90%)
+    #image("4_1.jpg", width: 90%)
+    #image("4_2.jpg", width: 90%)
+    #image("4_3.jpg", width: 90%)
+    #image("4_4.jpg", width: 90%)
+    #image("4_5.jpg", width: 90%)
   ]
 )
 #pagebreak()
